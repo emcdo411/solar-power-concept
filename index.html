@@ -279,6 +279,20 @@
     line-height: 1.6;
   }
 
+  .structuring-badge {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 2px;
+    color: var(--gold-light);
+    background: rgba(201,147,58,0.10);
+    border: 1px solid rgba(201,147,58,0.30);
+  }
+
   /* ── PAIN POINTS ── */
   .pain-list {
     margin-top: 2.5rem;
@@ -372,6 +386,16 @@
   .math-panel.highlight {
     background: rgba(20,0,4,0.95);
     border-left: 2px solid var(--red-hot);
+  }
+
+  .math-panel.qualification-note {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(201,147,58,0.10), rgba(20,0,4,0.95));
+    border-left: 2px solid var(--gold);
+  }
+
+  .math-panel.qualification-note .math-fixed {
+    font-size: 1.45rem;
   }
 
   .math-tag {
@@ -533,6 +557,14 @@
     margin: 0 auto;
   }
 
+  .footer-qualification-note {
+    margin-bottom: 0.85rem;
+    max-width: 760px;
+    line-height: 1.6;
+    text-transform: none;
+    letter-spacing: 0.04em;
+  }
+
   /* ── ANIMATIONS ── */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(24px); }
@@ -605,6 +637,7 @@
       <div class="opp-number">30%</div>
       <div class="opp-label">ITC direct pay available</div>
       <div class="opp-desc">Section 48 business solar credit remains active and claimable as cash — a direct IRS payment to the entity owning the equipment on homeowner lots.</div>
+      <span class="structuring-badge">Subject to entity qualification</span>
     </div>
     <div class="opp-card">
       <div class="opp-number">4</div>
@@ -677,6 +710,16 @@
       <div class="math-fixed">$3K–$5.9K / unit</div>
       <div class="math-note">Section 48 cash payment from IRS to the equipment-owning entity. More reliable than any grant program. Should be the first financial structure item resolved with a CPA.</div>
     </div>
+    <div class="math-panel qualification-note">
+      <div class="math-tag">Structure constraint</div>
+      <div class="math-fixed">Direct pay eligibility varies</div>
+      <div class="math-note">
+        Section 48 ITC direct pay availability is dependent on entity structure, ownership configuration, and current IRS guidance. While certain LLCs, partnerships, and special purpose entities may qualify, eligibility is not universal and may change under future regulatory updates.
+        <br><br>
+        All direct pay assumptions presented here are directional and require validation with a licensed CPA or tax attorney prior to structuring, capital deployment, or investor communication.
+      </div>
+      <span class="structuring-badge">CPA / Tax Attorney Validation Required</span>
+    </div>
   </div>
 </section>
 
@@ -730,6 +773,7 @@
 
 <!-- FOOTER -->
 <footer>
+  <p class="footer-qualification-note">ITC direct pay assumptions are directional and subject to entity qualification, ownership structure, IRS guidance, and professional tax review.</p>
   <p>Solar Shed Energy · Business Intelligence Brief · May 2026 · Epoch Frameworks LLC · McDonald (2026) · DACR License v2.6</p>
 </footer>
 
