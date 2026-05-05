@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar Shed Energy — Intelligence Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red-hot: #C8001A;
+    --red-mid: #8B0012;
+    --red-deep: #4A000A;
+    --char: #0D0D0D;
+    --black: #000000;
+    --gold: #C9933A;
+    --gold-light: #E8B86D;
+    --text-primary: #F0EDE8;
+    --text-muted: #A89B8C;
+    --text-dim: #6B5E54;
+    --border-glow: rgba(200,0,26,0.3);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    background: radial-gradient(ellipse 80% 60% at 50% 20%, var(--red-hot) 0%, var(--red-mid) 20%, var(--red-deep) 45%, var(--char) 70%, var(--black) 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 40% 40% at 50% 10%, rgba(255,80,40,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, var(--black));
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+    text-shadow: 0 0 80px rgba(200,0,26,0.5), 0 2px 4px rgba(0,0,0,0.8);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--red-hot);
+    text-shadow: 0 0 40px rgba(200,0,26,0.8);
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 480px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid rgba(200,0,26,0.4);
+    border-radius: 2px;
+    color: var(--text-muted);
+    background: rgba(200,0,26,0.08);
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+    z-index: 2;
+  }
+
+  .scroll-cue span {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--red-mid), transparent);
+    animation: pulse-line 2s ease-in-out infinite;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red-hot);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--red-deep), transparent);
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+  }
+
+  h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 640px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--red-deep), transparent);
+    margin: 0 auto;
+  }
+
+  /* ── OPPORTUNITY BLOCK ── */
+  .opportunity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: linear-gradient(135deg, rgba(200,0,26,0.15), transparent);
+    border: 1px solid rgba(200,0,26,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 2.5rem;
+  }
+
+  .opp-card {
+    background: rgba(10,0,0,0.85);
+    padding: 2rem 1.5rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .opp-card:hover {
+    background: rgba(30,0,5,0.9);
+  }
+
+  .opp-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--red-hot), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .opp-card:hover::before { opacity: 1; }
+
+  .opp-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--red-hot);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 20px rgba(200,0,26,0.4);
+  }
+
+  .opp-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.75rem;
+  }
+
+  .opp-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: none;
+    line-height: 1.6;
+  }
+
+  /* ── PAIN POINTS ── */
+  .pain-list {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pain-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 1.5rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid rgba(200,0,26,0.1);
+    align-items: start;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .pain-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .pain-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(200,0,26,0.3);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--red-hot);
+    flex-shrink: 0;
+    background: rgba(200,0,26,0.05);
+  }
+
+  .pain-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+  }
+
+  .pain-body {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: none;
+    line-height: 1.65;
+  }
+
+  .pain-flag {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: rgba(200,0,26,0.12);
+    border: 1px solid rgba(200,0,26,0.25);
+    color: var(--red-hot);
+  }
+
+  /* ── MATH SECTION ── */
+  .math-container {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(200,0,26,0.12);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    .math-container { grid-template-columns: 1fr; }
+    .hero-title { font-size: clamp(3rem, 16vw, 5rem); }
+  }
+
+  .math-panel {
+    background: rgba(8,0,0,0.9);
+    padding: 2rem 1.5rem;
+  }
+
+  .math-panel.highlight {
+    background: rgba(20,0,4,0.95);
+    border-left: 2px solid var(--red-hot);
+  }
+
+  .math-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+  }
+
+  .math-broken {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--text-dim);
+    text-decoration: line-through;
+    text-decoration-color: var(--red-hot);
+    opacity: 0.5;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .math-fixed {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--gold-light);
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 0 20px rgba(201,147,58,0.3);
+  }
+
+  .math-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: none;
+    line-height: 1.55;
+  }
+
+  /* ── MARKET SCORES ── */
+  .market-bars {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .market-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 48px;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .market-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .bar-track {
+    height: 4px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--red-hot), var(--gold));
+    width: 0%;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .market-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    text-align: right;
+  }
+
+  /* ── SOFT ASK ── */
+  .ask-section {
+    background: linear-gradient(135deg, rgba(200,0,26,0.08) 0%, rgba(0,0,0,0) 60%);
+    border: 1px solid rgba(200,0,26,0.18);
+    border-radius: 4px;
+    padding: 3rem 2.5rem;
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ask-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, var(--red-hot), transparent 60%);
+  }
+
+  .ask-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+  }
+
+  .ask-body {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 580px;
+    line-height: 1.75;
+    font-style: italic;
+  }
+
+  .ask-sig {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ask-sig-line {
+    width: 24px;
+    height: 1px;
+    background: var(--red-hot);
+  }
+
+  .ask-sig-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(200,0,26,0.1);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin: 0 auto;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes pulse-line {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ── SECTION FADE IN ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="eyebrow">Sun Belt Market Entry · Concept Intelligence · May 2026</p>
+  <h1 class="hero-title">
+    Solar Shed
+    <span>Energy</span>
+  </h1>
+  <p class="hero-sub">A structured intelligence brief on the opportunity, the math that works, and the problems worth solving before the first conversation.</p>
+  <div class="hero-badges">
+    <span class="badge">Early Concept Stage</span>
+    <span class="badge">Pre-Formation</span>
+    <span class="badge">B2B Channel</span>
+    <span class="badge">Sun Belt Markets</span>
+  </div>
+  <div class="scroll-cue">
+    <span>Read the brief</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- OPPORTUNITY -->
+<div class="divider"></div>
+<section class="section reveal">
+  <p class="section-label">The Opportunity</p>
+  <h2>White Space That's Actually There</h2>
+  <p>No company is currently executing this model. Recycled steel solar sheds on starter home lots, deployed through a production homebuilder B2B channel under a long-term ground lease. The adjacent forms exist — rooftop PPAs, community solar subscriptions — but the on-lot shed format through a builder partnership is unoccupied territory.</p>
+
+  <div class="opportunity-grid">
+    <div class="opp-card">
+      <div class="opp-number">0</div>
+      <div class="opp-label">Direct competitors identified</div>
+      <div class="opp-desc">No company executes this exact model. The white space is real, confirmed across SEIA databases, builder amenity surveys, and adjacent solar market analysis.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-number">3</div>
+      <div class="opp-label">State markets scored</div>
+      <div class="opp-desc">Texas, New Mexico, and Oklahoma evaluated across irradiance, builder density, incentive stacks, and regulatory friction. Entry sequencing determined.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-number">30%</div>
+      <div class="opp-label">ITC direct pay available</div>
+      <div class="opp-desc">Section 48 business solar credit remains active and claimable as cash — a direct IRS payment to the entity owning the equipment on homeowner lots.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-number">4</div>
+      <div class="opp-label">Phase roadmap (36 months)</div>
+      <div class="opp-desc">Legal and financial structure → New Mexico proof of concept → Texas scale → Oklahoma activation. Sequenced by capital risk, grant timing, and builder relationships.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<div class="divider"></div>
+<section class="section reveal">
+  <p class="section-label">Pain Points Worth Revisiting</p>
+  <h2>Three Problems That Need Solutions First</h2>
+  <p>These aren't objections — they're pre-conditions. Any pitch deck or builder conversation that goes out before these are resolved creates material risk across three categories.</p>
+
+  <div class="pain-list">
+    <div class="pain-item">
+      <div class="pain-icon">01</div>
+      <div>
+        <div class="pain-title">The physics numbers need correction</div>
+        <p class="pain-body">The original output projections use peak laboratory conditions as the baseline. Real-world sustained output in Sun Belt deployments is a fraction of that figure. The corrected numbers still make a compelling case — but a technically literate funder or homebuilder will catch the discrepancy in the first meeting. The honest position is more fundable than the inflated one.</p>
+        <span class="pain-flag">Pre-condition · Pitch Risk</span>
+      </div>
+    </div>
+    <div class="pain-item">
+      <div class="pain-icon">02</div>
+      <div>
+        <div class="pain-title">The revenue model requires restructuring</div>
+        <p class="pain-body">The flat monthly membership fee alone produces a breakeven timeline that no infrastructure investor will underwrite. The fundable path is a hybrid: a developer installation subsidy from the homebuilder, a PPA-style energy charge per kilowatt hour, plus the monitoring fee. With the ITC direct pay applied, the economics shift from consumer product territory into infrastructure asset territory.</p>
+        <span class="pain-flag">Pre-condition · Capital Risk</span>
+      </div>
+    </div>
+    <div class="pain-item">
+      <div class="pain-icon">03</div>
+      <div>
+        <div class="pain-title">Texas requires an energy attorney review before any builder approach</div>
+        <p class="pain-body">Texas does not universally allow third-party solar ownership structures. ERCOT interconnection rules vary by utility territory. New state legislation effective September 2026 creates fresh compliance obligations for solar contractors. This review needs to happen before, not after, the first homebuilder conversation in Texas.</p>
+        <span class="pain-flag">Pre-condition · Legal Risk</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHERE THE MATH WORKS -->
+<div class="divider"></div>
+<section class="section reveal">
+  <p class="section-label">Where the Math Works</p>
+  <h2>The Corrected Model Is Still Fundable</h2>
+  <p>Once the physics and revenue structure are adjusted against real-world benchmarks, the unit economics shift from consumer product territory to infrastructure asset territory — a meaningfully different investor conversation.</p>
+
+  <div class="math-container">
+    <div class="math-panel">
+      <div class="math-tag">Flat fee model — broken</div>
+      <div class="math-broken">$120/yr per unit</div>
+      <div class="math-note">At original build cost, this produces a breakeven timeline measured in decades. Not fundable as presented. The number was real — the model around it was not.</div>
+    </div>
+    <div class="math-panel highlight">
+      <div class="math-tag">Hybrid model — fundable</div>
+      <div class="math-fixed">$400–$480/yr per unit</div>
+      <div class="math-note">Developer subsidy + PPA energy charge + monitoring fee. ITC direct pay compresses payback significantly. Infrastructure asset territory. A structurally different pitch.</div>
+    </div>
+    <div class="math-panel">
+      <div class="math-tag">Build cost range</div>
+      <div class="math-fixed">$10K–$19.8K / unit</div>
+      <div class="math-note">Per-shed build cost depending on spec. Supply chain and logistics expertise is the operational moat here — the differentiation existing solar companies cannot replicate quickly.</div>
+    </div>
+    <div class="math-panel highlight">
+      <div class="math-tag">ITC direct pay recovery</div>
+      <div class="math-fixed">$3K–$5.9K / unit</div>
+      <div class="math-note">Section 48 cash payment from IRS to the equipment-owning entity. More reliable than any grant program. Should be the first financial structure item resolved with a CPA.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET SCORES -->
+<div class="divider"></div>
+<section class="section reveal" id="markets-section">
+  <p class="section-label">Market Intelligence</p>
+  <h2>Three States, One Sequence</h2>
+  <p>Each market scored across irradiance, new construction volume, incentive stack quality, and regulatory friction. Entry sequencing follows capital risk logic — proof of concept before scale.</p>
+
+  <div class="market-bars">
+    <div class="market-row">
+      <span class="market-name">New Mexico</span>
+      <div class="bar-track"><div class="bar-fill" data-score="68"></div></div>
+      <span class="market-score">68</span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">Texas</span>
+      <div class="bar-track"><div class="bar-fill" data-score="72"></div></div>
+      <span class="market-score">72</span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">Oklahoma</span>
+      <div class="bar-track"><div class="bar-fill" data-score="58"></div></div>
+      <span class="market-score">58</span>
+    </div>
+  </div>
+
+  <p style="margin-top: 1.5rem; font-size: 0.85rem; line-height: 1.65;">
+    New Mexico enters first — best grant environment, highest solar irradiance, REAP eligibility window. Texas scales second — highest new construction volume, major builder presence. Oklahoma activates third, contingent on existing supply chain relationships in-state.
+  </p>
+</section>
+
+<!-- SOFT ASK -->
+<div class="divider"></div>
+<section class="section reveal">
+  <p class="section-label">A Note</p>
+  <h2>On What This Took</h2>
+
+  <div class="ask-section">
+    <div class="ask-quote">This wasn't a napkin sketch. It was a stress test.</div>
+    <p class="ask-body">
+      What you're looking at — the corrected physics, the restructured revenue model, the three-state market scoring, the insurance baseline, the grant probability stack, the 36-month phase roadmap, the legal pre-conditions — represents the kind of analysis I normally charge $400 an hour to produce. You're someone I respect and you've had my back, so I'm not coming at you like a client. But I do want something for my time. Whatever feels right to you. I just wanted to be straight about what went into it.
+    </p>
+    <div class="ask-sig">
+      <div class="ask-sig-line"></div>
+      <span class="ask-sig-name">Erwin Maurice McDonald · Epoch Frameworks LLC</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Solar Shed Energy · Business Intelligence Brief · May 2026 · Epoch Frameworks LLC · McDonald (2026) · DACR License v2.6</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+
+        const bars = entry.target.querySelectorAll('.bar-fill');
+        bars.forEach(bar => {
+          const score = parseInt(bar.getAttribute('data-score'));
+          setTimeout(() => { bar.style.width = score + '%'; }, 200);
+        });
+
+        const painItems = entry.target.querySelectorAll('.pain-item');
+        painItems.forEach((item, i) => {
+          setTimeout(() => item.classList.add('visible'), i * 120);
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal, .pain-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
