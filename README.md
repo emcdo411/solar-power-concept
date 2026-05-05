@@ -115,6 +115,13 @@ A flat $10/month membership generates $120/year per unit. At a $10,000–$19,800
 
 The consumer Section 25D solar tax credit expired December 31, 2025. The business-side Section 48 ITC (30%) remains active and can be claimed as **direct pay** — a cash payment from the IRS rather than a tax offset. This is available to LLCs and SPEs that own the solar equipment on homeowner lots. At current build costs, this returns $3,000–$5,940 per unit in direct capital recovery. This is more reliable than any grant program and should be the first financial structure item resolved.
 
+> [!IMPORTANT]
+> **Tax Structure & Direct Pay Qualification Notice**
+>
+> The availability of Section 48 Investment Tax Credit (ITC) Direct Pay is dependent on entity classification, ownership structure, and current IRS guidance under prevailing law. While Direct Pay (elective payment) may be accessible to certain entities, including qualifying partnerships, LLCs, and special purpose entities (SPEs), eligibility is not universal and may be subject to limitations, exclusions, or future regulatory changes.
+>
+> All Direct Pay assumptions referenced in this repository are directional and must be validated with a licensed CPA or tax attorney prior to structuring, capital deployment, or investor communication. This repository does not represent a tax opinion or guarantee of eligibility.
+
 </details>
 
 ---
